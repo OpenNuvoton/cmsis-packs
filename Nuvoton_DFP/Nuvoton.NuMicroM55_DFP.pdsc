@@ -15,6 +15,10 @@
   </licenseSets>
 
   <releases>
+    <release version="3.1.6-rc.2" date="2026-11-09">
+      - Move StdDriver to Library/Device/Nuvoton/[M55M1|M5531]/StdDriver.
+      - Separate StdDriver components for M55M1 and M5531.
+    </release>
     <release version="3.1.6-rc.1" date="2026-10-30">
       - Add debug port setup sequence.
     </release>
@@ -516,6 +520,18 @@
       <accept Tcompiler="IAR"/> 
     </condition>
 
+    <condition id="NuMicro M55M1 Device Driver">
+      <description>Nuvoton NuMicro M55M1 Series devices driver</description>
+      <require condition="NuMicro M55M1 Device"/>
+      <require Cclass="Device" Cgroup="Startup"/>
+    </condition>
+
+    <condition id="NuMicro M5531 Device Driver">
+      <description>Nuvoton NuMicro M5531 Series devices driver</description>
+      <require condition="NuMicro M5531 Device"/>
+      <require Cclass="Device" Cgroup="Startup"/>
+    </condition>
+
     <condition id="NuMicro M55M1 Device Common">
       <description>Nuvoton NuMicro M55M1 Series devices Common</description>
       <require condition="NuMicro M55M1_M5531 Device"/>
@@ -545,7 +561,13 @@
 
     <condition id="NuMicro M55M1 Device DMIC">
       <description>Nuvoton NuMicro M55M1 Series devices DMIC</description>
-      <require condition="NuMicro M55M1_M5531 Device"/>
+      <require condition="NuMicro M55M1 Device Driver"/>
+      <require Cclass="Device" Cgroup="StdDriver" Csub="PMC"/>
+    </condition>
+
+    <condition id="NuMicro M5531 Device DMIC">
+      <description>Nuvoton NuMicro M5531 Series devices DMIC</description>
+      <require condition="NuMicro M5531 Device Driver"/>
       <require Cclass="Device" Cgroup="StdDriver" Csub="PMC"/>
     </condition>
 
@@ -814,7 +836,7 @@
       <description>System Startup for Nuvoton M55M1 series</description>
       <files>
         <!-- header path -->
-        <file category="include" name="Library/StdDriver/inc/"/>
+        <file category="include" name="Library/Device/Nuvoton/M55M1/StdDriver/inc/"/>
         <file category="include" name="Library/Device/Nuvoton/M55M1/Include/"/>
         <file category="header"  name="Library/Device/Nuvoton/M55M1/Include/M55M1.h"/>
         <!-- startup/system files -->
@@ -827,13 +849,12 @@
       </files>
     </component>
 
-    <!-- StdDriver components section: -->
     <component Cclass="Device" Cgroup="Startup" Cversion="1.0.0" condition="NuMicro M5531 Device Startup">
       <!-- Cversion is necessary -->
-      <description>System Startup for Nuvoton M55M1 series</description>
+      <description>System Startup for Nuvoton M5531 series</description>
       <files>
         <!-- header path -->
-        <file category="include" name="Library/StdDriver/inc/"/>
+        <file category="include" name="Library/Device/Nuvoton/M5531/StdDriver/inc/"/>
         <file category="include" name="Library/Device/Nuvoton/M5531/Include/"/>
         <file category="header"  name="Library/Device/Nuvoton/M5531/Include/M5531.h"/>
         <!-- startup/system files -->
@@ -846,521 +867,1021 @@
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="Retarget" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <!-- M55M1 StdDriver components section: -->
+    <component Cclass="Device" Cgroup="StdDriver" Csub="Retarget" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>Debug Port and Semihost Setting driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="sourceC" name="Library/StdDriver/src/retarget.c" version="1.0.0"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/retarget.c" version="1.0.0"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="ACMP" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="ACMP" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>ACMP driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/acmp.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/acmp.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/acmp.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/acmp.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="AWF" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="AWF" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>AWF driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/awf.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/awf.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/awf.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/awf.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="BPWM" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="BPWM" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>BPWM driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/bpwm.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/bpwm.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/bpwm.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/bpwm.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="CANFD" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CANFD" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>CANFD driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/canfd.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/canfd.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/canfd.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/canfd.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="CCAP" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CCAP" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>CCAP driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/ccap.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/ccap.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/ccap.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/ccap.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="CLK" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CLK" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>CLK driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/clk.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/clk.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/clk.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/clk.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="CRC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CRC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>CRC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/crc.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/crc.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/crc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/crc.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="CRYPTO" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CRYPTO" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>CRYPTO driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/crypto.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/crypto.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/crypto.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/crypto.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="DAC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="DAC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>DAC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/dac.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/dac.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/dac.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/dac.c"/>
       </files>
     </component>
 
     <component Cclass="Device" Cgroup="StdDriver" Csub="DMIC" Cversion="1.0.0" condition="NuMicro M55M1 Device DMIC">
     <description>DMIC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/dmic.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/dmic.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/dmic.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/dmic.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="EADC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EADC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>EADC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/eadc.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/eadc.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/eadc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/eadc.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="EBI" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EBI" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>EBI driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/ebi.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/ebi.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/ebi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/ebi.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="ECAP" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="ECAP" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>ECAP driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/ecap.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/ecap.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/ecap.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/ecap.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="EMAC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EMAC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>EMAC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/emac/synopGMAC_Dev.h"/>
-      <file category="header"  name="Library/StdDriver/inc/emac/synopGMAC_network_interface.h"/>
-      <file category="header"  name="Library/StdDriver/inc/emac/synopGMAC_plat.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/emac/synopGMAC_Dev.c"/>
-      <file category="sourceC" name="Library/StdDriver/src/emac/synopGMAC_network_interface.c"/>
-      <file category="sourceC" name="Library/StdDriver/src/emac/synopGMAC_plat.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/emac/synopGMAC_Dev.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/emac/synopGMAC_network_interface.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/emac/synopGMAC_plat.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/emac/synopGMAC_Dev.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/emac/synopGMAC_network_interface.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/emac/synopGMAC_plat.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="EPWM" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EPWM" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>EPWM driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/epwm.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/epwm.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/epwm.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/epwm.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="EQEI" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EQEI" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>EQEI driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/eqei.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/eqei.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/eqei.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/eqei.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="FMC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="FMC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>FMC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/fmc.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/fmc.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/fmc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/fmc.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="GDMA" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="GDMA" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>GDMA driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/gdma/dma350_ch_drv.h"/>
-      <file category="header"  name="Library/StdDriver/inc/gdma/dma350_drv.h"/>
-      <file category="header"  name="Library/StdDriver/inc/gdma/dma350_lib.h"/>
-      <file category="header"  name="Library/StdDriver/inc/gdma/dma350_regdef.h"/>
-      <file category="header"  name="Library/StdDriver/inc/gdma/gdma.h"/>
-      <file category="header"  name="Library/StdDriver/src/gdma/arm_cmse.h" condition="Toolchain IAR"/>
-      <file category="sourceC" name="Library/StdDriver/src/gdma/dma350_address_remap_template.c"/>
-      <file category="sourceC" name="Library/StdDriver/src/gdma/dma350_ch_drv.c"/>
-      <file category="sourceC" name="Library/StdDriver/src/gdma/dma350_drv.c"/>
-      <file category="sourceC" name="Library/StdDriver/src/gdma/dma350_lib.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/gdma/dma350_ch_drv.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/gdma/dma350_drv.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/gdma/dma350_lib.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/gdma/dma350_regdef.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/gdma/gdma.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/gdma/arm_cmse.h" condition="Toolchain IAR"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/gdma/dma350_address_remap_template.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/gdma/dma350_ch_drv.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/gdma/dma350_drv.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/gdma/dma350_lib.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="GPIO" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="GPIO" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>GPIO driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/gpio.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/gpio.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/gpio.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/gpio.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="HSUSBD" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="HSUSBD" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>HSUSBD driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/hsusbd.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/hsusbd.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/hsusbd.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/hsusbd.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="I2C" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="I2C" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>I2C driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/i2c.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/i2c.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/i2c.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/i2c.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="I2S" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="I2S" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>I2S driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/i2s.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/i2s.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/i2s.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/i2s.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="I3C" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="I3C" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>I3C driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/i3c.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/i3c.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/i3c.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/i3c.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="KDF" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="KDF" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>KDF driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/kdf.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/kdf.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/kdf.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/kdf.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="KPI" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="KPI" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>KPI driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/kpi.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/kpi.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/kpi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/kpi.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="KS" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="KS" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>KS driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/ks.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/ks.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/ks.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/ks.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="LPADC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPADC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>LPADC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/lpadc.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/lpadc.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/lpadc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/lpadc.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="LPGPIO" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPGPIO" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>LPGPIO driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/lpgpio.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/lpgpio.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/lpgpio.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/lpgpio.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="LPI2C" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPI2C" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>LPI2C driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/lpi2c.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/lpi2c.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/lpi2c.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/lpi2c.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="LPPDMA" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPPDMA" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>LPPDMA driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/lppdma.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/lppdma.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/lppdma.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/lppdma.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="LPSPI" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPSPI" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>LPSPI driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/lpspi.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/lpspi.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/lpspi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/lpspi.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="LPTMR" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPTMR" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>LPTMR driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/lptmr.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/lptmr.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/lptmr.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/lptmr.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="LPTMR_PWM" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPTMR_PWM" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>LPTMR_PWM driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/lptmr_pwm.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/lptmr_pwm.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/lptmr_pwm.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/lptmr_pwm.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="LPUART" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPUART" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>LPUART driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/lpuart.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/lpuart.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/lpuart.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/lpuart.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="NPU" Cversion="1.0.0" condition="NuMicro M55M1 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="NPU" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>NPU driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/npu/ethosu_driver.h"/>
-      <file category="header"  name="Library/StdDriver/inc/npu/ethosu_types.h"/>
-      <file category="header"  name="Library/StdDriver/inc/npu/pmu_ethosu.h"/>
-      <file category="header"  name="Library/StdDriver/src/npu/ethosu_config_u55.h"/>
-      <file category="header"  name="Library/StdDriver/src/npu/ethosu_config_u65.h"/>
-      <file category="header"  name="Library/StdDriver/src/npu/ethosu_config.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/npu/ethosu_device_u55_u65.c"/>
-      <file category="header"  name="Library/StdDriver/src/npu/ethosu_device.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/npu/ethosu_driver.c"/>
-      <file category="header"  name="Library/StdDriver/src/npu/ethosu_interface.h"/>
-      <file category="header"  name="Library/StdDriver/src/npu/ethosu_log.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/npu/ethosu_pmu.c"/>
-      <file category="header"  name="Library/StdDriver/src/npu/ethosu55_interface.h"/>
-      <file category="header"  name="Library/StdDriver/src/npu/ethosu65_interface.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/npu/ethosu_driver.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/npu/ethosu_types.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/npu/pmu_ethosu.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_config_u55.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_config_u65.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_config.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_device_u55_u65.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_device.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_driver.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_interface.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_log.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu_pmu.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu55_interface.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/src/npu/ethosu65_interface.h"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="OTFC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="OTFC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>OTFC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/otfc.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/otfc.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/otfc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/otfc.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="PDMA" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="PDMA" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>PDMA driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/pdma.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/pdma.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/pdma.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/pdma.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="PMC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="PMC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>PMC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/pmc.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/pmc.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/pmc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/pmc.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="QSPI" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="QSPI" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>QSPI driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/qspi.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/qspi.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/qspi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/qspi.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="RNG" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="RNG" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>RNG driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/rng.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/rng.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/rng.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/rng.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="RTC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="RTC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>RTC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/rtc.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/rtc.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/rtc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/rtc.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="SC" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SC" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>SC driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/sc.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/sc.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/sc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/sc.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="SCUART" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SCUART" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>SCUART driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/scuart.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/scuart.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/scuart.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/scuart.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="SCU" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SCU" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>SCU driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/scu/dpm.h"/>
-      <file category="header"  name="Library/StdDriver/inc/scu/fvc.h"/>
-      <file category="header"  name="Library/StdDriver/inc/scu/mpc_sie_drv.h"/>
-      <file category="header"  name="Library/StdDriver/inc/scu/mpc_sie_reg_map.h"/>
-      <file category="header"  name="Library/StdDriver/inc/scu/plm.h"/>
-      <file category="header"  name="Library/StdDriver/inc/scu/scu.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/scu/dpm.c"/>
-      <file category="sourceC" name="Library/StdDriver/src/scu/fvc.c"/>
-      <file category="sourceC" name="Library/StdDriver/src/scu/mpc_sie_drv.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/scu/dpm.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/scu/fvc.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/scu/mpc_sie_drv.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/scu/mpc_sie_reg_map.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/scu/plm.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/scu/scu.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/scu/dpm.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/scu/fvc.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/scu/mpc_sie_drv.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="SDH" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SDH" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>SDH driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/sdh.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/sdh.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/sdh.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/sdh.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="SPI" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SPI" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>SPI driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/spi.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/spi.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/spi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/spi.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="SPIM" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SPIM" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>SPIM driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/spim.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/spim.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/spim.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/spim.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="SPIM_HYPER" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SPIM_HYPER" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>SPIM_HYPER driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/spim_hyper.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/spim_hyper.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/spim_hyper.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/spim_hyper.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="SYS" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SYS" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>SYS driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/sys.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/sys.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/sys.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/sys.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="TIMER" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="TIMER" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>TIMER driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/timer.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/timer.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/timer.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/timer.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="TIMER_PWM" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="TIMER_PWM" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>TIMER_PWM driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/timer_pwm.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/timer_pwm.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/timer_pwm.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/timer_pwm.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="TRNG" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="TRNG" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>TRNG driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/trng.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/trng.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/trng.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/trng.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="TTMR" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="TTMR" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>TTMR driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/ttmr.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/ttmr.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/ttmr.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/ttmr.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="UART" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="UART" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>UART driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/uart.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/uart.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/uart.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/uart.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="USBD" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="USBD" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>USBD driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/usbd.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/usbd.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/usbd.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/usbd.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_I2C" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_I2C" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>USCI_I2C driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/usci_i2c.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/usci_i2c.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/usci_i2c.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/usci_i2c.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_SPI" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_SPI" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>USCI_SPI driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/usci_spi.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/usci_spi.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/usci_spi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/usci_spi.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_UART" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_UART" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>USCI_UART driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/usci_uart.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/usci_uart.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/usci_uart.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/usci_uart.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="WDT" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="WDT" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>WDT driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/wdt.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/wdt.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/wdt.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/wdt.c"/>
       </files>
     </component>
 
-    <component Cclass="Device" Cgroup="StdDriver" Csub="WWDT" Cversion="1.0.0" condition="NuMicro M55M1_M5531 Device">
+    <component Cclass="Device" Cgroup="StdDriver" Csub="WWDT" Cversion="1.0.0" condition="NuMicro M55M1 Device Driver">
     <description>WWDT driver for Nuvoton M55M1 series</description>
       <files>
-      <file category="header"  name="Library/StdDriver/inc/wwdt.h"/>
-      <file category="sourceC" name="Library/StdDriver/src/wwdt.c"/>
+      <file category="header"  name="Library/Device/Nuvoton/M55M1/StdDriver/inc/wwdt.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M55M1/StdDriver/src/wwdt.c"/>
+      </files>
+    </component>
+
+    <!-- M5531 StdDriver components section: -->
+    <component Cclass="Device" Cgroup="StdDriver" Csub="Retarget" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>Debug Port and Semihost Setting driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/retarget.c" version="1.0.0"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="ACMP" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>ACMP driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/acmp.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/acmp.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="AWF" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>AWF driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/awf.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/awf.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="BPWM" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>BPWM driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/bpwm.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/bpwm.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CANFD" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>CANFD driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/canfd.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/canfd.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CCAP" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>CCAP driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/ccap.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/ccap.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CLK" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>CLK driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/clk.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/clk.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CRC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>CRC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/crc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/crc.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="CRYPTO" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>CRYPTO driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/crypto.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/crypto.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="DAC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>DAC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/dac.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/dac.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="DMIC" Cversion="1.0.0" condition="NuMicro M5531 Device DMIC">
+    <description>DMIC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/dmic.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/dmic.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EADC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>EADC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/eadc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/eadc.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EBI" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>EBI driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/ebi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/ebi.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="ECAP" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>ECAP driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/ecap.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/ecap.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EMAC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>EMAC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/emac/synopGMAC_Dev.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/emac/synopGMAC_network_interface.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/emac/synopGMAC_plat.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/emac/synopGMAC_Dev.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/emac/synopGMAC_network_interface.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/emac/synopGMAC_plat.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EPWM" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>EPWM driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/epwm.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/epwm.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="EQEI" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>EQEI driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/eqei.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/eqei.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="FMC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>FMC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/fmc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/fmc.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="GDMA" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>GDMA driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/gdma/dma350_ch_drv.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/gdma/dma350_drv.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/gdma/dma350_lib.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/gdma/dma350_regdef.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/gdma/gdma.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/src/gdma/arm_cmse.h" condition="Toolchain IAR"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/gdma/dma350_address_remap_template.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/gdma/dma350_ch_drv.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/gdma/dma350_drv.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/gdma/dma350_lib.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="GPIO" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>GPIO driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/gpio.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/gpio.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="HSUSBD" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>HSUSBD driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/hsusbd.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/hsusbd.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="I2C" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>I2C driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/i2c.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/i2c.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="I2S" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>I2S driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/i2s.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/i2s.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="I3C" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>I3C driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/i3c.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/i3c.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="KDF" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>KDF driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/kdf.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/kdf.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="KPI" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>KPI driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/kpi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/kpi.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="KS" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>KS driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/ks.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/ks.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPADC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>LPADC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/lpadc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/lpadc.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPGPIO" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>LPGPIO driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/lpgpio.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/lpgpio.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPI2C" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>LPI2C driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/lpi2c.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/lpi2c.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPPDMA" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>LPPDMA driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/lppdma.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/lppdma.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPSPI" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>LPSPI driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/lpspi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/lpspi.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPTMR" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>LPTMR driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/lptmr.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/lptmr.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPTMR_PWM" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>LPTMR_PWM driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/lptmr_pwm.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/lptmr_pwm.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="LPUART" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>LPUART driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/lpuart.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/lpuart.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="OTFC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>OTFC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/otfc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/otfc.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="PDMA" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>PDMA driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/pdma.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/pdma.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="PMC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>PMC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/pmc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/pmc.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="QSPI" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>QSPI driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/qspi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/qspi.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="RNG" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>RNG driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/rng.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/rng.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="RTC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>RTC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/rtc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/rtc.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SC" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>SC driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/sc.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/sc.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SCUART" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>SCUART driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/scuart.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/scuart.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SCU" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>SCU driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/scu/dpm.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/scu/fvc.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/scu/mpc_sie_drv.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/scu/mpc_sie_reg_map.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/scu/plm.h"/>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/scu/scu.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/scu/dpm.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/scu/fvc.c"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/scu/mpc_sie_drv.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SDH" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>SDH driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/sdh.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/sdh.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SPI" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>SPI driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/spi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/spi.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SPIM" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>SPIM driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/spim.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/spim.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SPIM_HYPER" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>SPIM_HYPER driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/spim_hyper.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/spim_hyper.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="SYS" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>SYS driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/sys.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/sys.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="TIMER" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>TIMER driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/timer.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/timer.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="TIMER_PWM" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>TIMER_PWM driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/timer_pwm.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/timer_pwm.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="TRNG" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>TRNG driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/trng.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/trng.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="TTMR" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>TTMR driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/ttmr.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/ttmr.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="UART" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>UART driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/uart.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/uart.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="USBD" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>USBD driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/usbd.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/usbd.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_I2C" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>USCI_I2C driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/usci_i2c.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/usci_i2c.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_SPI" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>USCI_SPI driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/usci_spi.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/usci_spi.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="USCI_UART" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>USCI_UART driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/usci_uart.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/usci_uart.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="WDT" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>WDT driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/wdt.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/wdt.c"/>
+      </files>
+    </component>
+
+    <component Cclass="Device" Cgroup="StdDriver" Csub="WWDT" Cversion="1.0.0" condition="NuMicro M5531 Device Driver">
+    <description>WWDT driver for Nuvoton M5531 series</description>
+      <files>
+      <file category="header"  name="Library/Device/Nuvoton/M5531/StdDriver/inc/wwdt.h"/>
+      <file category="sourceC" name="Library/Device/Nuvoton/M5531/StdDriver/src/wwdt.c"/>
       </files>
     </component>
 
