@@ -6,6 +6,9 @@
   <description>Nuvoton ARM Cortex-M23 NuMicro Family Device Support</description>
 
   <releases>
+    <release version="1.0.7" date="2026-12-10">
+      Update CM2003 flash algorithm.
+    </release>
     <release version="1.0.6" date="2026-10-14">
       Update CM2003 part no.
     </release>

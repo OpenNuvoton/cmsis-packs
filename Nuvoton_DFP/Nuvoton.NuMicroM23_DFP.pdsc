@@ -6,6 +6,9 @@
   <description>Nuvoton ARM Cortex-M23 NuMicro Family Device Support</description>
 
   <releases>
+    <release version="1.0.10" date="2026-11-18">
+      Update M2003 svd file.
+    </release>
     <release version="1.0.9" date="2026-10-02">
       Add NUC1264 series.
     </release>
@@ -506,7 +509,7 @@
 
         <!-- *************************  Device 'M2003SG6AE'  ***************************** -->
         <device Dname="M2003SG6AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x40000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>
@@ -519,7 +522,7 @@
 
         <!-- *************************  Device 'M2003LG6AE'  ***************************** -->
         <device Dname="M2003LG6AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x40000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>
@@ -532,7 +535,7 @@
 
         <!-- *************************  Device 'M2003RG6AE'  ***************************** -->
         <device Dname="M2003RG6AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x40000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>
@@ -545,7 +548,7 @@
 
         <!-- *************************  Device 'M2003R1G6AE'  ***************************** -->
         <device Dname="M2003R1G6AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x40000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>
@@ -558,7 +561,7 @@
 
         <!-- *************************  Device 'M2003LE4AE'  ***************************** -->
         <device Dname="M2003LE4AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x20000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>
@@ -571,7 +574,7 @@
 
         <!-- *************************  Device 'M2003TE4AE'  ***************************** -->
         <device Dname="M2003TE4AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x20000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>
@@ -584,7 +587,7 @@
 
         <!-- *************************  Device 'M2003LD4AE'  ***************************** -->
         <device Dname="M2003LD4AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x10000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>
@@ -597,7 +600,7 @@
 
         <!-- *************************  Device 'M2003TD4AE'  ***************************** -->
         <device Dname="M2003TD4AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x10000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>
@@ -610,7 +613,7 @@
 
         <!-- *************************  Device 'M2003ED4AE'  ***************************** -->
         <device Dname="M2003ED4AE">
-          <debug      svd   ="SVD/Nuvoton/M2003.svd"/>
+          <debug      svd   ="SVD/Nuvoton/M2003G.svd"/>
           <memory     id="IROM1"    start="0x00000000"  size="0x10000"     startup="1"   default="1"/>
           <memory     id="IROM2"    start="0x00100000"  size="0x1000"     startup="0"   default="0"/>
           <memory     id="IROM3"    start="0x00200000"  size="0x400"     startup="0"   default="0"/>

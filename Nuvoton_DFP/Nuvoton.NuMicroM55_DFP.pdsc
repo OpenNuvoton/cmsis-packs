@@ -15,6 +15,10 @@
   </licenseSets>
 
   <releases>
+    <release version="3.1.6-rc.3" date="2026-12-10">
+      - Add documentation references.
+      - Expose CMSIS high-speed USB Device driver.
+    </release>
     <release version="3.1.6-rc.2" date="2026-11-09">
       - Move StdDriver to Library/Device/Nuvoton/[M55M1|M5531]/StdDriver.
       - Separate StdDriver components for M55M1 and M5531.
@@ -81,6 +85,10 @@
         <debugconfig dormant="true"/>
         <compile header="Library/Device/Nuvoton/M55M1/Include/M55M1.h"/>
         <description>The NuMicro M55M1 series 32-bit microcontroller.</description>
+        <book name="https://support.arm.com/documentation/101051/latest/" title="Arm Cortex-M55 Processor Technical Reference Manual"/>
+        <book name="https://www.nuvoton.com/products/microcontrollers/arm-cortex-m55-mcus/m55m1-series/" title="M55M1 Series"/>
+        <book name="https://www.nuvoton.com/export/resource-files/en-us--DS_M55M1_Series_EN_Rev1.00.pdf" title="M55M1 Series Datasheet"/>
+        <book name="https://www.nuvoton.com/export/resource-files/en-us--TRM_M55M1_Series_EN_Rev1.02.pdf" title="M55M1 Series Technical Reference Manual"/>
         <accessportV2 __apid="0" address="0x00000000"/>
         <debug svd="SVD/Nuvoton/M55M1.svd" __apid="0"/>
         <sequences>
@@ -310,6 +318,10 @@
         <debugconfig dormant="true"/>
         <compile header="Library/Device/Nuvoton/M5531/Include/M5531.h"/>
         <description>The NuMicro M5531 series 32-bit microcontroller.</description>
+        <book name="https://support.arm.com/documentation/101051/latest/" title="Arm Cortex-M55 Processor Technical Reference Manual"/>
+        <book name="https://www.nuvoton.com/products/microcontrollers/arm-cortex-m55-mcus/m5531-series/" title="M5531 Series"/>
+        <book name="https://www.nuvoton.com/export/resource-files/en-us--DS_M5531_Series_EN_Rev1.01.pdf" title="M5531 Series Datasheet"/>
+        <book name="https://www.nuvoton.com/export/resource-files/en-us--TRM_M5531_Series_EN_Rev1.02.pdf" title="M5531 Series Technical Reference Manual"/>
         <accessportV2 __apid="0" address="0x00000000"/>
         <debug svd="SVD/Nuvoton/M5531.svd" __apid="0"/>
         <sequences>
@@ -653,10 +665,11 @@
     </condition>
 
     <condition id="CMSIS Driver USBD">
-      <description>CMSIS USBD Driver</description>
+      <description>CMSIS full-speed and high-speed USB Device drivers</description>
       <require condition="NuMicro M55M1_M5531 Device"/>
       <require Cclass="Device" Cgroup="Common"/>
       <require Cclass="Device" Cgroup="StdDriver" Csub="USBD"/>
+      <require Cclass="Device" Cgroup="StdDriver" Csub="HSUSBD"/>
     </condition>
 
     <condition id="CMSIS Driver USBH">
@@ -784,13 +797,15 @@
     </component>
 
     <component Cclass="CMSIS Driver" Cgroup="USB Device" Csub="M55M1_M5531" Cversion="1.0.0" Capiversion="2.3.0" condition="CMSIS Driver USBD">
-    <description>CMSIS USBD driver for Nuvoton M55M1 series</description>
+    <description>CMSIS full-speed and high-speed USB Device drivers for Nuvoton M55M1 series (Driver_USBD0/1)</description>
       <RTE_Components_h>  <!-- the following content goes into file 'RTE_Components.h' -->
-        #define RTE_Driver_USBD
+        #define RTE_Drivers_USBD0
+        #define RTE_Drivers_USBD1
       </RTE_Components_h>
       <files>
       <file category="header"  name="Library/CMSIS/Driver/Source/RTE_Device/RTE_Device_USBD.h" attr="config" version="1.0.0"/>
       <file category="sourceC" name="Library/CMSIS/Driver/Source/Driver_USBD/Driver_USBD.c"/>
+      <file category="sourceC" name="Library/CMSIS/Driver/Source/Driver_USBD/Driver_USBD_HSUSBD.c"/>
       </files>
     </component>
 
