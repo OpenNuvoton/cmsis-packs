@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package schemaVersion="1.7.44" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Open-CMSIS-Pack/Open-CMSIS-Pack-Spec/v1.7.44/schema/PACK.xsd">
+  <vendor>Nuvoton</vendor>
+  <url>https://github.com/OpenNuvoton/cmsis-packs/raw/master/Nuvoton_DFP/</url>
+  <name>NuMicroM85_DFP</name>
+  <description>Nuvoton ARM Cortex-M85 NuMicro Family Device Support</description>
+  <releases>
+    <release version="1.0.0" date="2026-12-22">
+      Initial Version.
+    </release>
+  </releases>
+  <keywords>
+    <keyword>Nuvoton</keyword>
+    <keyword>Device Support</keyword>
+    <keyword>NuMicroM85_DFP</keyword>
+    <keyword>Cortex-M85</keyword>
+  </keywords>
+  <devices>
+    <family Dfamily="NuMicro M85 Family" Dvendor="Nuvoton:18">
+      <subFamily DsubFamily="M8531">
+        <processor  Dcore="Cortex-M85" DcoreVersion="r1p0" Dfpu="DP_FPU" Dmpu="MPU" Dmve="FP_MVE" Ddsp="DSP" Dtz="TZ" Dendian="Configurable" Dclock="400000000"/>
+        <compile header="Library/Device/Nuvoton/M8531/Include/M8531.h" />
+        <description>NuMicro M8531 series Cortex-M85 microcontroller.</description>
+        <accessportV2 __apid="0" address="0x00000000"/>
+        <debug svd="SVD/Nuvoton/M8531.svd" __apid="0"/>
+        <device Dname="M8531Q2LI3AE">
+          <memory id="IROM1" start="0x00100000" size="0x200000" startup="1" default="1" />
+          <memory id="IROM2" start="0x0F100000" size="0x4000" startup="0" default="0" />
+          <memory id="IRAM1" start="0x20000000" size="0x20000" init="0" default="1" />
+          <algorithm name="Flash/M8531_AP_2M.FLM" start="0x00100000" size="0x200000" RAMstart="0x20000000" RAMsize="0x4000" default="1" />
+          <algorithm name="Flash/M8531_LD_16.FLM" start="0x0F100000" size="0x4000" RAMstart="0x20000000" RAMsize="0x4000" default="1" />
+        </device>
+      </subFamily>
+    </family>
+  </devices>
+  <conditions>
+    <condition id="Compiler ARMCC">
+      <accept Tcompiler="ARMCC" />
+    </condition>
+    <condition id="M85NuMicro M8531 Device">
+      <description>Nuvoton M85NuMicro M8531 Series devices</description>
+      <accept Dvendor="Nuvoton:18" Dname="M8531Q2LI3AE"/>
+    </condition>
+  </conditions>
+  <components>
+    <component Cclass="Device" Cgroup="Startup" Cversion="0.00.001" condition="M85NuMicro M8531 Device">
+      <description>System Startup for Nuvoton M8531 Series</description>
+      <files>
+        <file category="include" name="Library/Device/Nuvoton/M8531/StdDriver/inc/" />
+        <file category="include" name="Library/Device/Nuvoton/M8531/Include/" />
+        <file category="header" name="Library/Device/Nuvoton/M8531/Include/M8531.h" />
+        <file category="header" name="Library/Device/Nuvoton/M8531/Include/NuMicro.h" />
+        <file category="header" name="Library/Device/Nuvoton/M8531/Include/system_M8531.h" />
+        <file category="source" name="Library/Device/Nuvoton/M8531/Source/startup_M8531.c" attr="config" version="0.00.001" />
+        <file category="source" name="Library/Device/Nuvoton/M8531/Source/system_M8531.c" attr="config" version="0.00.001" />
+        <file category="sourceC" name="Library/Device/Nuvoton/M8531/StdDriver/src/retarget.c" attr="config" version="0.00.001" />
+      </files>
+    </component>
+  </components>
+</package>

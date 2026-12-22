@@ -14,6 +14,16 @@
   -->
 
   <releases>
+    <release version="1.1.8" date="2026-10-20">
+     - Added KM1M7BF2x/3x
+     - Added startup component for KM1M7BF0x
+     - Added basic startup component for KM1M7AF0x/5x
+     - Updated startup component for KM1M7AF0x/5x
+    </release>
+    <release version="1.1.7" date="2026-09-02">
+     - Updated SVD file and include file for KM1M7CF4x/5x
+     - Updated startup component for KM1M7CF4x/5x
+    </release>
     <release version="1.1.6" date="2026-03-19">
      - Updated SVD file and include file for KM1M7CF4x/5x
      - Added startup component for KM1M7CF4x/5x
@@ -70,7 +80,7 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         </description>
 
         <!-- ****************  Keycode File  **************** -->
-        <debugvars configfile="Device/KM1M7AF/Option/Keyfile.dbgconf" version="1.0">
+        <debugvars configfile="Device/Basic/Option/Keyfile.dbgconf" version="1.0">
           __var KeyfileEnable = 0;
 
           __var Keycode0   = 0xFFFFFFFF;
@@ -167,7 +177,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF00N"  **************** -->
         <device Dname = "KM1M7AF00N">
           <debug svd="SVD/KM1M7AF00x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h" define="KM1M7AF00N"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -182,7 +191,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF00M"  **************** -->
         <device Dname = "KM1M7AF00M">
           <debug svd="SVD/KM1M7AF00x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h" define="KM1M7AF00M"/>
 
           <memory id="IROM1" start="0x00800000" size="0x60000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -197,7 +205,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF00K"  **************** -->
         <device Dname = "KM1M7AF00K">
           <debug svd="SVD/KM1M7AF00x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h" define="KM1M7AF00N"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -212,7 +219,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF02N"  **************** -->
         <device Dname = "KM1M7AF02N">
           <debug svd="SVD/KM1M7AF02x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -227,7 +233,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF02M"  **************** -->
         <device Dname = "KM1M7AF02M">
           <debug svd="SVD/KM1M7AF02x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x60000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -242,7 +247,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF02K"  **************** -->
         <device Dname = "KM1M7AF02K">
           <debug svd="SVD/KM1M7AF02x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -257,7 +261,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF50N"  **************** -->
         <device Dname = "KM1M7AF50N">
           <debug svd="SVD/KM1M7AF50x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -272,7 +275,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF50M"  **************** -->
         <device Dname = "KM1M7AF50M">
           <debug svd="SVD/KM1M7AF50x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x60000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -287,7 +289,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF50K"  **************** -->
         <device Dname = "KM1M7AF50K">
           <debug svd="SVD/KM1M7AF50x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -302,7 +303,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF52N"  **************** -->
         <device Dname = "KM1M7AF52N">
           <debug svd="SVD/KM1M7AF52x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -317,7 +317,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF52M"  **************** -->
         <device Dname = "KM1M7AF52M">
           <debug svd="SVD/KM1M7AF52x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x60000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -332,7 +331,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         <!-- ****************  Device "KM1M7AF52K"  **************** -->
         <device Dname = "KM1M7AF52K">
           <debug svd="SVD/KM1M7AF52x.svd"/>
-          <compile header="Device/KM1M7AF/Include/KM1M7A.h"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
           <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
@@ -355,7 +353,7 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
         </description>
 
         <!-- ****************  Keycode File  **************** -->
-        <debugvars configfile="Device/KM1M7BF/Option/Keyfile.dbgconf" version="1.0">
+        <debugvars configfile="Device/Basic/Option/Keyfile.dbgconf" version="1.0">
           __var KeyfileEnable = 0;
 
           __var Keycode0   = 0xFFFFFFFF;
@@ -451,8 +449,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF00N"  **************** -->
         <device Dname = "KM1M7BF00N">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF00x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF00x_regdef.h"/>
           <debug svd="SVD/KM1M7BF00x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -467,8 +463,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF00M"  **************** -->
         <device Dname = "KM1M7BF00M">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF00x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF00x_regdef.h"/>
           <debug svd="SVD/KM1M7BF00x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x60000" startup="1" default="1"/>
@@ -483,8 +477,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF00K"  **************** -->
         <device Dname = "KM1M7BF00K">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF00x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF00x_regdef.h"/>
           <debug svd="SVD/KM1M7BF00x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -499,8 +491,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF02N"  **************** -->
         <device Dname = "KM1M7BF02N">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF02x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF02x_regdef.h"/>
           <debug svd="SVD/KM1M7BF02x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -515,8 +505,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF02M"  **************** -->
         <device Dname = "KM1M7BF02M">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF02x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF02x_regdef.h"/>
           <debug svd="SVD/KM1M7BF02x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x60000" startup="1" default="1"/>
@@ -531,8 +519,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF02K"  **************** -->
         <device Dname = "KM1M7BF02K">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF02x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF02x_regdef.h"/>
           <debug svd="SVD/KM1M7BF02x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -547,8 +533,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF03N"  **************** -->
         <device Dname = "KM1M7BF03N">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF03x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF03x_regdef.h"/>
           <debug svd="SVD/KM1M7BF03x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -562,8 +546,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF03M"  **************** -->
         <device Dname = "KM1M7BF03M">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF03x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF03x_regdef.h"/>
           <debug svd="SVD/KM1M7BF03x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x60000" startup="1" default="1"/>
@@ -577,8 +559,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF03K"  **************** -->
         <device Dname = "KM1M7BF03K">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF03x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF03x_regdef.h"/>
           <debug svd="SVD/KM1M7BF03x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -592,8 +572,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF04N"  **************** -->
         <device Dname = "KM1M7BF04N">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF04x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF04x_regdef.h"/>
           <debug svd="SVD/KM1M7BF04x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -607,8 +585,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF04M"  **************** -->
         <device Dname = "KM1M7BF04M">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF04x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF04x_regdef.h"/>
           <debug svd="SVD/KM1M7BF04x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x60000" startup="1" default="1"/>
@@ -622,8 +598,6 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
         <!-- ****************  Device "KM1M7BF04K"  **************** -->
         <device Dname = "KM1M7BF04K">
-          <compile header="Device/KM1M7BF/Include/KM1M7BF04x.h"/>
-          <compile header="Device/KM1M7BF/Include/KM1M7BF04x_regdef.h"/>
           <debug svd="SVD/KM1M7BF04x.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -633,6 +607,45 @@ This LSI adopts the Arm Cortex-M7 to the 32-bit microcontroller part.
 
            <algorithm name="Flash/KM1M7BFxxx_I.FLM" start="0x00800000" size="0x40000" RAMstart="0x20000000"  RAMsize="0x4000"  default="1"/> 
            <algorithm name="Flash/KM1M7BFxxx_D.FLM" start="0x10800000" size="0x10000" RAMstart="0x20000000"  RAMsize="0x4000"  default="1"/> 
+        </device>
+
+        <!-- ****************  Device "KM1M7BF22N"  **************** -->
+        <device Dname = "KM1M7BF22N">
+          <debug svd="SVD/KM1M7BF22.svd"/>
+
+          <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
+          <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
+          <memory id="IRAM1" start="0x20000000" size="0x10000" init="0"    default="1"/>
+          <memory id="IRAM2" start="0x00000000" size="0x10000" init="0"    default="0"/>
+
+           <algorithm name="Flash/KM1M7B2_I.FLM" start="0x00800000" size="0x80000" RAMstart="0x20000000"  RAMsize="0x4000"  default="1"/> 
+           <algorithm name="Flash/KM1M7B2_D.FLM" start="0x10800000" size="0x10000" RAMstart="0x20000000"  RAMsize="0x4000"  default="1"/> 
+        </device>
+
+        <!-- ****************  Device "KM1M7BF23N"  **************** -->
+        <device Dname = "KM1M7BF23N">
+          <debug svd="SVD/KM1M7BF23.svd"/>
+
+          <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
+          <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
+          <memory id="IRAM1" start="0x20000000" size="0x10000" init="0"    default="1"/>
+          <memory id="IRAM2" start="0x00000000" size="0x10000" init="0"    default="0"/>
+
+           <algorithm name="Flash/KM1M7B2_I.FLM" start="0x00800000" size="0x80000" RAMstart="0x20000000"  RAMsize="0x4000"  default="1"/> 
+           <algorithm name="Flash/KM1M7B2_D.FLM" start="0x10800000" size="0x10000" RAMstart="0x20000000"  RAMsize="0x4000"  default="1"/> 
+        </device>
+
+        <!-- ****************  Device "KM1M7BF30N"  **************** -->
+        <device Dname = "KM1M7BF30N">
+          <debug svd="SVD/KM1M7BF30.svd"/>
+
+          <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
+          <memory id="IROM2" start="0x10800000" size="0x10000" startup="0" default="0"/>
+          <memory id="IRAM1" start="0x20000000" size="0x10000" init="0"    default="1"/>
+          <memory id="IRAM2" start="0x00000000" size="0x10000" init="0"    default="0"/>
+
+           <algorithm name="Flash/KM1M7B2_I.FLM" start="0x00800000" size="0x80000" RAMstart="0x20000000"  RAMsize="0x4000"  default="1"/> 
+           <algorithm name="Flash/KM1M7B2_D.FLM" start="0x10800000" size="0x10000" RAMstart="0x20000000"  RAMsize="0x4000"  default="1"/> 
         </device>
 
       </subFamily>
@@ -753,7 +766,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF03N"  **************** -->
         <device Dname = "KM1M7CF03N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF03.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -769,7 +781,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF03K"  **************** -->
         <device Dname = "KM1M7CF03K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF03.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -785,7 +796,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF04N"  **************** -->
         <device Dname = "KM1M7CF04N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF04.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -801,7 +811,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF04K"  **************** -->
         <device Dname = "KM1M7CF04K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF04.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -817,7 +826,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF05N"  **************** -->
         <device Dname = "KM1M7CF05N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF05.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -833,7 +841,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF05K"  **************** -->
         <device Dname = "KM1M7CF05K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF05.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -849,7 +856,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF06N"  **************** -->
         <device Dname = "KM1M7CF06N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF06.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -865,7 +871,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF06K"  **************** -->
         <device Dname = "KM1M7CF06K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF06.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -881,7 +886,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF13N"  **************** -->
         <device Dname = "KM1M7CF13N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF13.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -897,7 +901,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF13K"  **************** -->
         <device Dname = "KM1M7CF13K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF13.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -913,7 +916,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF14N"  **************** -->
         <device Dname = "KM1M7CF14N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF14.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -929,7 +931,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF14K"  **************** -->
         <device Dname = "KM1M7CF14K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF14.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -945,7 +946,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF15N"  **************** -->
         <device Dname = "KM1M7CF15N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF15.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -961,7 +961,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF15K"  **************** -->
         <device Dname = "KM1M7CF15K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF15.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -977,7 +976,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF16N"  **************** -->
         <device Dname = "KM1M7CF16N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF16.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -993,7 +991,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF16K"  **************** -->
         <device Dname = "KM1M7CF16K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF16.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1009,7 +1006,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF41K"  **************** -->
         <device Dname = "KM1M7CF41K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF41.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1025,7 +1021,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF41N"  **************** -->
         <device Dname = "KM1M7CF41N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF41.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1041,7 +1036,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF42K"  **************** -->
         <device Dname = "KM1M7CF42K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF42.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1057,7 +1051,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF42N"  **************** -->
         <device Dname = "KM1M7CF42N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF42.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1073,7 +1066,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF43K"  **************** -->
         <device Dname = "KM1M7CF43K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF43.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1089,7 +1081,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF43N"  **************** -->
         <device Dname = "KM1M7CF43N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF43.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1105,7 +1096,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF44K"  **************** -->
         <device Dname = "KM1M7CF44K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF44.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1121,7 +1111,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF44N"  **************** -->
         <device Dname = "KM1M7CF44N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF44.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1137,7 +1126,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF45K"  **************** -->
         <device Dname = "KM1M7CF45K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF45.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1153,7 +1141,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF45N"  **************** -->
         <device Dname = "KM1M7CF45N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF45.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1169,7 +1156,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF46K"  **************** -->
         <device Dname = "KM1M7CF46K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF46.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1185,7 +1171,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF46N"  **************** -->
         <device Dname = "KM1M7CF46N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF46.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1201,7 +1186,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF51K"  **************** -->
         <device Dname = "KM1M7CF51K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF51.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1217,7 +1201,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF51N"  **************** -->
         <device Dname = "KM1M7CF51N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF51.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1233,7 +1216,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF52K"  **************** -->
         <device Dname = "KM1M7CF52K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF52.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1249,7 +1231,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF52N"  **************** -->
         <device Dname = "KM1M7CF52N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF52.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1265,7 +1246,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF53K"  **************** -->
         <device Dname = "KM1M7CF53K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF53.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1281,7 +1261,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF53N"  **************** -->
         <device Dname = "KM1M7CF53N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF53.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1297,7 +1276,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF54K"  **************** -->
         <device Dname = "KM1M7CF54K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF54.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1313,7 +1291,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF54N"  **************** -->
         <device Dname = "KM1M7CF54N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF54.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1329,7 +1306,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF55K"  **************** -->
         <device Dname = "KM1M7CF55K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF55.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1345,7 +1321,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF55N"  **************** -->
         <device Dname = "KM1M7CF55N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF55.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1361,7 +1336,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF56K"  **************** -->
         <device Dname = "KM1M7CF56K">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF56.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x40000" startup="1" default="1"/>
@@ -1377,7 +1351,6 @@ This LSI adopts the Arm Cortex-M7.
 
         <!-- ****************  Device "KM1M7CF56N"  **************** -->
         <device Dname = "KM1M7CF56N">
-          <compile header="Device/KM1M7CF/Include/KM1M7C.h"/>
           <debug svd="SVD/KM1M7CF56.svd"/>
 
           <memory id="IROM1" start="0x00800000" size="0x80000" startup="1" default="1"/>
@@ -1403,6 +1376,15 @@ This LSI adopts the Arm Cortex-M7.
     </condition>
 
     <!-- conditions for family/series -->
+    <condition id="NuMicro M7 Device(KM1M7)">
+      <description>Basic Startup for Nuvoton M7 Series(KM1M7)</description>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7CF[0145][123456][KN]"/>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7BF0[0234][KMN]"/>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7AF[05][02][KMN]"/>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7BF2[23]N"/>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7BF30N"/>
+    </condition>
+
     <condition id="NuMicro M7 Device(KM1M7AF)">
       <description>System Startup for Nuvoton M7 Series(KM1M7AF)</description>
       <accept  Dvendor="Nuvoton:18"  Dname="KM1M7AF[05][02][KMN]"/>
@@ -1411,11 +1393,6 @@ This LSI adopts the Arm Cortex-M7.
     <condition id="NuMicro M7 Device(KM1M7BF)">
       <description>System Startup for Nuvoton M7 Series(KM1M7BF)</description>
       <accept  Dvendor="Nuvoton:18"  Dname="KM1M7BF0[0234][KMN]"/>
-    </condition>
-
-    <condition id="NuMicro M7 Device(KM1M7CF)">
-      <description>System Startup for Nuvoton M7 Series(KM1M7CF)</description>
-      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7CF[0145][123456][KN]"/>
     </condition>
 
     <condition id="NuMicro M7 Device(KM1M7CF0x_1x)">
@@ -1443,6 +1420,36 @@ This LSI adopts the Arm Cortex-M7.
     <condition id="NuMicro M7 Device(KM1M7BF04)">
       <description>System Startup for Nuvoton M7 Series(KM1M7BF04)</description>
       <accept  Dvendor="Nuvoton:18"  Dname="KM1M7BF04[KMN]"/>
+    </condition>
+
+    <condition id="NuMicro M7 Device(KM1M7BF22)">
+      <description>Basic Startup for Nuvoton M7 Series(KM1M7BF22)</description>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7BF22N"/>
+    </condition>
+    <condition id="NuMicro M7 Device(KM1M7BF23)">
+      <description>Basic Startup for Nuvoton M7 Series(KM1M7BF23)</description>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7BF23N"/>
+    </condition>
+    <condition id="NuMicro M7 Device(KM1M7BF30)">
+      <description>Basic Startup for Nuvoton M7 Series(KM1M7CF30)</description>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7BF30N"/>
+    </condition>
+
+    <condition id="NuMicro M7 Device(KM1M7AF00)">
+      <description>Basic Startup for Nuvoton M7 Series(KM1M7AF00)</description>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7AF00[KMN]"/>
+    </condition>
+    <condition id="NuMicro M7 Device(KM1M7AF02)">
+      <description>Basic Startup for Nuvoton M7 Series(KM1M7AF02)</description>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7AF02[KMN]"/>
+    </condition>
+    <condition id="NuMicro M7 Device(KM1M7AF50)">
+      <description>Basic Startup for Nuvoton M7 Series(KM1M7AF50)</description>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7AF50[KMN]"/>
+    </condition>
+    <condition id="NuMicro M7 Device(KM1M7AF52)">
+      <description>Basic Startup for Nuvoton M7 Series(KM1M7AF52)</description>
+      <accept  Dvendor="Nuvoton:18"  Dname="KM1M7AF52[KMN]"/>
     </condition>
 
     <condition id="NuMicro M7 Device(KM1M7CF03)">
@@ -1549,55 +1556,78 @@ This LSI adopts the Arm Cortex-M7.
   </conditions>
 
  <components>
-   <component Cclass="Device" Cgroup="Basic Startup" Cversion="1.00" condition="NuMicro M7 Device(KM1M7CF)">
+   <component Cclass="Device" Cgroup="Basic Startup" Cversion="1.00" condition="NuMicro M7 Device(KM1M7)">
      <!-- Cversion is necessary -->
-     <description>Basic Startup for Nuvoton M7 Series(KM1M7CF)</description>
+     <description>Basic Startup for Nuvoton M7 Series(KM1M7)</description>
      <RTE_Components_h>
        <!-- the following content goes into file 'RTE_Components.h' -->
      </RTE_Components_h>
      <files>
        <!-- header path -->
        <file category="include" name="Device/Basic/Include/" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF03.h"        condition="NuMicro M7 Device(KM1M7CF03)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF03_regdef.h" condition="NuMicro M7 Device(KM1M7CF03)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF04.h"        condition="NuMicro M7 Device(KM1M7CF04)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF04_regdef.h" condition="NuMicro M7 Device(KM1M7CF04)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF05.h"        condition="NuMicro M7 Device(KM1M7CF05)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF05_regdef.h" condition="NuMicro M7 Device(KM1M7CF05)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF06.h"        condition="NuMicro M7 Device(KM1M7CF06)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF06_regdef.h" condition="NuMicro M7 Device(KM1M7CF06)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF13.h"        condition="NuMicro M7 Device(KM1M7CF13)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF13_regdef.h" condition="NuMicro M7 Device(KM1M7CF13)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF14.h"        condition="NuMicro M7 Device(KM1M7CF14)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF14_regdef.h" condition="NuMicro M7 Device(KM1M7CF14)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF15.h"        condition="NuMicro M7 Device(KM1M7CF15)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF15_regdef.h" condition="NuMicro M7 Device(KM1M7CF15)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF16.h"        condition="NuMicro M7 Device(KM1M7CF16)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF16_regdef.h" condition="NuMicro M7 Device(KM1M7CF16)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF41.h"        condition="NuMicro M7 Device(KM1M7CF41)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF41_regdef.h" condition="NuMicro M7 Device(KM1M7CF41)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF42.h"        condition="NuMicro M7 Device(KM1M7CF42)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF42_regdef.h" condition="NuMicro M7 Device(KM1M7CF42)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF43.h"        condition="NuMicro M7 Device(KM1M7CF43)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF43_regdef.h" condition="NuMicro M7 Device(KM1M7CF43)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF44.h"        condition="NuMicro M7 Device(KM1M7CF44)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF44_regdef.h" condition="NuMicro M7 Device(KM1M7CF44)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF45.h"        condition="NuMicro M7 Device(KM1M7CF45)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF45_regdef.h" condition="NuMicro M7 Device(KM1M7CF45)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF46.h"        condition="NuMicro M7 Device(KM1M7CF46)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF46_regdef.h" condition="NuMicro M7 Device(KM1M7CF46)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF51.h"        condition="NuMicro M7 Device(KM1M7CF51)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF51_regdef.h" condition="NuMicro M7 Device(KM1M7CF51)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF52.h"        condition="NuMicro M7 Device(KM1M7CF52)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF52_regdef.h" condition="NuMicro M7 Device(KM1M7CF52)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF53.h"        condition="NuMicro M7 Device(KM1M7CF53)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF53_regdef.h" condition="NuMicro M7 Device(KM1M7CF53)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF54.h"        condition="NuMicro M7 Device(KM1M7CF54)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF54_regdef.h" condition="NuMicro M7 Device(KM1M7CF54)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF55.h"        condition="NuMicro M7 Device(KM1M7CF55)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF55_regdef.h" condition="NuMicro M7 Device(KM1M7CF55)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF56.h"        condition="NuMicro M7 Device(KM1M7CF56)" />
-       <file category="header"  name="Device/Basic/Include/KM1M7CF56_regdef.h" condition="NuMicro M7 Device(KM1M7CF56)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF03.h"          condition="NuMicro M7 Device(KM1M7CF03)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF03_regdef.h"   condition="NuMicro M7 Device(KM1M7CF03)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF04.h"          condition="NuMicro M7 Device(KM1M7CF04)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF04_regdef.h"   condition="NuMicro M7 Device(KM1M7CF04)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF05.h"          condition="NuMicro M7 Device(KM1M7CF05)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF05_regdef.h"   condition="NuMicro M7 Device(KM1M7CF05)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF06.h"          condition="NuMicro M7 Device(KM1M7CF06)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF06_regdef.h"   condition="NuMicro M7 Device(KM1M7CF06)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF13.h"          condition="NuMicro M7 Device(KM1M7CF13)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF13_regdef.h"   condition="NuMicro M7 Device(KM1M7CF13)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF14.h"          condition="NuMicro M7 Device(KM1M7CF14)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF14_regdef.h"   condition="NuMicro M7 Device(KM1M7CF14)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF15.h"          condition="NuMicro M7 Device(KM1M7CF15)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF15_regdef.h"   condition="NuMicro M7 Device(KM1M7CF15)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF16.h"          condition="NuMicro M7 Device(KM1M7CF16)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF16_regdef.h"   condition="NuMicro M7 Device(KM1M7CF16)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF41.h"          condition="NuMicro M7 Device(KM1M7CF41)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF41_regdef.h"   condition="NuMicro M7 Device(KM1M7CF41)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF42.h"          condition="NuMicro M7 Device(KM1M7CF42)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF42_regdef.h"   condition="NuMicro M7 Device(KM1M7CF42)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF43.h"          condition="NuMicro M7 Device(KM1M7CF43)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF43_regdef.h"   condition="NuMicro M7 Device(KM1M7CF43)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF44.h"          condition="NuMicro M7 Device(KM1M7CF44)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF44_regdef.h"   condition="NuMicro M7 Device(KM1M7CF44)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF45.h"          condition="NuMicro M7 Device(KM1M7CF45)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF45_regdef.h"   condition="NuMicro M7 Device(KM1M7CF45)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF46.h"          condition="NuMicro M7 Device(KM1M7CF46)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF46_regdef.h"   condition="NuMicro M7 Device(KM1M7CF46)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF51.h"          condition="NuMicro M7 Device(KM1M7CF51)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF51_regdef.h"   condition="NuMicro M7 Device(KM1M7CF51)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF52.h"          condition="NuMicro M7 Device(KM1M7CF52)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF52_regdef.h"   condition="NuMicro M7 Device(KM1M7CF52)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF53.h"          condition="NuMicro M7 Device(KM1M7CF53)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF53_regdef.h"   condition="NuMicro M7 Device(KM1M7CF53)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF54.h"          condition="NuMicro M7 Device(KM1M7CF54)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF54_regdef.h"   condition="NuMicro M7 Device(KM1M7CF54)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF55.h"          condition="NuMicro M7 Device(KM1M7CF55)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF55_regdef.h"   condition="NuMicro M7 Device(KM1M7CF55)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF56.h"          condition="NuMicro M7 Device(KM1M7CF56)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7CF56_regdef.h"   condition="NuMicro M7 Device(KM1M7CF56)" />
+       <file category="header"  name="Device/Basic/Include/KM1M7BF00x.h"         condition="NuMicro M7 Device(KM1M7BF00)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF00x_regdef.h"  condition="NuMicro M7 Device(KM1M7BF00)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF02x.h"         condition="NuMicro M7 Device(KM1M7BF02)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF02x_regdef.h"  condition="NuMicro M7 Device(KM1M7BF02)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF03x.h"         condition="NuMicro M7 Device(KM1M7BF03)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF03x_regdef.h"  condition="NuMicro M7 Device(KM1M7BF03)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF04x.h"         condition="NuMicro M7 Device(KM1M7BF04)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF04x_regdef.h"  condition="NuMicro M7 Device(KM1M7BF04)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF22.h"          condition="NuMicro M7 Device(KM1M7BF22)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF22_regdef.h"   condition="NuMicro M7 Device(KM1M7BF22)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF23.h"          condition="NuMicro M7 Device(KM1M7BF23)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF23_regdef.h"   condition="NuMicro M7 Device(KM1M7BF23)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF30.h"          condition="NuMicro M7 Device(KM1M7BF30)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7BF30_regdef.h"   condition="NuMicro M7 Device(KM1M7BF30)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7AF00x.h"         condition="NuMicro M7 Device(KM1M7AF00)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7AF00x_regdef.h"  condition="NuMicro M7 Device(KM1M7AF00)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7AF02x.h"         condition="NuMicro M7 Device(KM1M7AF02)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7AF02x_regdef.h"  condition="NuMicro M7 Device(KM1M7AF02)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7AF50x.h"         condition="NuMicro M7 Device(KM1M7AF50)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7AF50x_regdef.h"  condition="NuMicro M7 Device(KM1M7AF50)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7AF52x.h"         condition="NuMicro M7 Device(KM1M7AF52)"/>
+       <file category="header"  name="Device/Basic/Include/KM1M7AF52x_regdef.h"  condition="NuMicro M7 Device(KM1M7AF52)"/>     
+
        <!-- startup/system files -->
        <file category="sourceAsm" name="Device/Basic/Source/ARM/startup_ARMCM7.s" attr="config"  version="1.00" condition="Compiler ARM"/>
        <file category="source"    name="Device/Basic/Source/system_ARMCM7.c"      attr="config"  version="1.00" />
@@ -1605,7 +1635,7 @@ This LSI adopts the Arm Cortex-M7.
        <!-- startup/scatter files -->
      </files>
    </component>
-   <component Cclass="Device" Cgroup="Startup" Cversion="1.00" condition="NuMicro M7 Device(KM1M7AF)">
+   <component Cclass="Device" Cgroup="Startup" Cversion="1.01" condition="NuMicro M7 Device(KM1M7AF)">
       <!-- Cversion is necessary -->
       <description>System Startup for Nuvoton M7 Series(KM1M7AF)</description>
       <RTE_Components_h>
@@ -1641,22 +1671,25 @@ This LSI adopts the Arm Cortex-M7.
       </RTE_Components_h>
       <files>
         <!-- header path -->
+        <file category="include" name="Device/KM1M7BF/StdDriver/inc/"/>
         <file category="include" name="Device/KM1M7BF/Include/"/>
-        <file category="header"  name="Device/KM1M7BF/Include/KM1M7BF00x.h" condition="NuMicro M7 Device(KM1M7BF00)"/>
-        <file category="header"  name="Device/KM1M7BF/Include/KM1M7BF00x_regdef.h" condition="NuMicro M7 Device(KM1M7BF00)"/>
-        <file category="header"  name="Device/KM1M7BF/Include/KM1M7BF02x.h" condition="NuMicro M7 Device(KM1M7BF02)"/>
-        <file category="header"  name="Device/KM1M7BF/Include/KM1M7BF02x_regdef.h" condition="NuMicro M7 Device(KM1M7BF02)"/>
-        <file category="header"  name="Device/KM1M7BF/Include/KM1M7BF03x.h" condition="NuMicro M7 Device(KM1M7BF03)"/>
-        <file category="header"  name="Device/KM1M7BF/Include/KM1M7BF03x_regdef.h" condition="NuMicro M7 Device(KM1M7BF03)"/>
-        <file category="header"  name="Device/KM1M7BF/Include/KM1M7BF04x.h" condition="NuMicro M7 Device(KM1M7BF04)"/>
-        <file category="header"  name="Device/KM1M7BF/Include/KM1M7BF04x_regdef.h" condition="NuMicro M7 Device(KM1M7BF04)"/>
+        <file category="header"  name="Device/KM1M7BF/Include/KM1M7A.h"/>
+        <file category="header"  name="Device/KM1M7BF/Include/NuMicro.h"/>
         <!-- startup/system files -->
-        <file category="sourceAsm"  name="Device/KM1M7BF/Source/ARM/startup_ARMCM7.s" attr="config" version="1.00" condition="Compiler ARM"/>
-        <file category="source"  name="Device/KM1M7BF/Source/system_ARMCM7.c" attr="config" version="0.01" />
+        <file category="sourceAsm"  name="Device/KM1M7BF/Source/ARM/startup_KM1M7A.s" attr="config" version="1.00" condition="Compiler ARM"/>
+        <file category="source"  name="Device/KM1M7BF/Source/flash_option.c" attr="config" version="1.00"/>
+        <file category="source"  name="Device/KM1M7BF/Source/system_KM1M7A.c" attr="config" version="1.00"/>
         <!-- startup/StdDriver files -->
+        <file category="source"  name="Device/KM1M7BF/StdDriver/src/clk.c" attr="config" version="1.00"/>
+        <file category="source"  name="Device/KM1M7BF/StdDriver/src/gpio.c" attr="config" version="1.00"/>
+        <file category="source"  name="Device/KM1M7BF/StdDriver/src/uartb.c" attr="config" version="1.00"/>
         <!-- startup/retarget files -->
+        <file category="sourceC" name="Device/KM1M7BF/StdDriver/src/retarget.c" attr="config" version="1.00"/>
         <!-- startup/scatter files -->
-      </files>
+        <file category="linkerScript" name="Device/KM1M7BF/Source/ARM/KM1M7AFxxK.sct"   version="1.00" attr="config" condition="NuMicro M7 Device K"/>
+        <file category="linkerScript" name="Device/KM1M7BF/Source/ARM/KM1M7AFxxM.sct"   version="1.00" attr="config" condition="NuMicro M7 Device M"/>
+        <file category="linkerScript" name="Device/KM1M7BF/Source/ARM/KM1M7AFxxN.sct"   version="1.00" attr="config" condition="NuMicro M7 Device N"/>
+      </files> 
     </component>
    <component Cclass="Device" Cgroup="Startup" Cversion="1.00" condition="NuMicro M7 Device(KM1M7CF0x_1x)">
       <!-- Cversion is necessary -->
