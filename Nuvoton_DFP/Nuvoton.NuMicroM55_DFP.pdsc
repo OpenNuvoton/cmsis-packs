@@ -15,6 +15,9 @@
   </licenseSets>
 
   <releases>
+    <release version="3.1.6" date="2026-12-24">
+      - Update retarget file.
+    </release>
     <release version="3.1.6-rc.3" date="2026-12-10">
       - Add documentation references.
       - Expose CMSIS high-speed USB Device driver.
