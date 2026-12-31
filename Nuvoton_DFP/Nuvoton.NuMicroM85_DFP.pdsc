@@ -5,6 +5,9 @@
   <name>NuMicroM85_DFP</name>
   <description>Nuvoton ARM Cortex-M85 NuMicro Family Device Support</description>
   <releases>
+    <release version="1.0.1" date="2026-12-30">
+      Update flash algorithm and svd files.
+    </release>
     <release version="1.0.0" date="2026-12-22">
       Initial Version.
     </release>
@@ -24,11 +27,18 @@
         <accessportV2 __apid="0" address="0x00000000"/>
         <debug svd="SVD/Nuvoton/M8531.svd" __apid="0"/>
         <device Dname="M8531Q2LI3AE">
-          <memory id="IROM1" start="0x00100000" size="0x200000" startup="1" default="1" />
-          <memory id="IROM2" start="0x0F100000" size="0x4000" startup="0" default="0" />
-          <memory id="IRAM1" start="0x20000000" size="0x20000" init="0" default="1" />
+          <memory name="IROM1" access="rx" start="0x00100000" size="0x200000" startup="1" default="1" />
+          <memory name="IROM2" access="rx" start="0x0F100000" size="0x4000" startup="0" default="0" />
+          <memory name="IROM3" access="rx" start="0x0F400000" size="0x4000" startup="0" default="0" />
+          <memory name="IROM4" access="rx" start="0x10100000" size="0x200000" startup="0" default="0" />
+          <memory name="SPIM0" access="rx" start="0x80000000" size="0x2000000" startup="0" default="0" />
+          <memory name="IRAM1" access="rwx" start="0x20000000" size="0x20000" default="1" />
+          <memory name="IRAM2" access="rwx" start="0x30000000" size="0x20000" default="1" />
           <algorithm name="Flash/M8531_AP_2M.FLM" start="0x00100000" size="0x200000" RAMstart="0x20000000" RAMsize="0x4000" default="1" />
           <algorithm name="Flash/M8531_LD_16.FLM" start="0x0F100000" size="0x4000" RAMstart="0x20000000" RAMsize="0x4000" default="1" />
+          <algorithm name="Flash/M8531_DATA_16.FLM" start="0x0F400000" size="0x4000" RAMstart="0x20000000" RAMsize="0x4000" default="1" />
+          <algorithm name="Flash/M8531_NS_2M.FLM" start="0x10100000" size="0x200000" RAMstart="0x20000000" RAMsize="0x4000" default="1" />
+          <algorithm name="Flash/M8531_SPIM.FLM" start="0x80000000" size="0x2000000" RAMstart="0x20000000" RAMsize="0x4000" default="1" />
         </device>
       </subFamily>
     </family>
